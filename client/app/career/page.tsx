@@ -294,12 +294,6 @@ export default function CareersPage() {
     setSuccess(false);
     setFormError(null);
 
-    if (!API) {
-      console.error("Career API is not configured: NEXT_PUBLIC_API_BASE_URL is missing.");
-      return setFormError(
-        "Online applications are temporarily unavailable. Please contact our HR team using the details on this page."
-      );
-    }
     if (!fullName.trim()) return setFormError("Please enter your full name.");
     if (!phone.trim() || !validatePhone(phone)) {
       return setFormError("Please enter a valid phone number.");
@@ -340,7 +334,7 @@ export default function CareersPage() {
 
       fd.append("resume", resume);
 
-      const res = await fetch(`${API}/careers/`, {
+      const res = await fetch(`/api/career-application`, {
         method: "POST",
         body: fd,
       });
