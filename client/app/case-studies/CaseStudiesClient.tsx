@@ -487,7 +487,7 @@ export default function CaseStudiesClient({
                       className="relative z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       onError={(event) => {
                         event.currentTarget.style.display = "none";
-                      }}
+                      }}  
                     />
                   </div>
 
