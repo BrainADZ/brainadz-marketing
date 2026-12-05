@@ -38,20 +38,18 @@ import {
 } from "lucide-react";
 
 type ApiJob = {
-  _id: string;
+  id: string;
   title: string;
   description: string;
-  type: "full-time" | "part-time" | "internship";
-  location: string;
-  qualificationAndExperience: string;
-  experienceMin: number;
-  experienceMax: number;
-  salaryLabel: string;
-  responsibilities: string[];
+  type: string;
+  location: string | null;
+  workMode: string;
+  department: string | null;
+  education: string;
+  experienceMin: number | null;
+  experienceMax: number | null;
   requirements: string[];
   goodToHave: string[];
-  isActive: boolean;
-  createdAt: string;
 };
 
 type Job = {
@@ -61,10 +59,8 @@ type Job = {
   location: string;
   type: string;
   experience: string;
-  salary: string;
   summary: string;
   qualificationAndExperience: string;
-  responsibilities: string[];
   requirements: string[];
   skillsGoodToHave: string[];
 };
@@ -131,19 +127,14 @@ const HOW_WE_WORK = [
   },
 ];
 
-function formatType(type: ApiJob["type"]) {
-  if (type === "full-time") return "Full-time";
-  if (type === "part-time") return "Part-time";
-  return "Internship";
-}
-
-function formatExp(min: number, max: number) {
+function formatExp(min: number | null, max: number | null) {
+  if (min === null) return max === null ? "Not specified" : `Up to ${max} ${max === 1 ? "year" : "years"}`;
+  if (max === null) return `${min}+ years`;
   if (min === max) return `${min} ${min === 1 ? "year" : "years"}`;
   return `${min}-${max} years`;
 }
 
 export default function CareersPage() {
-  const API = process.env.NEXT_PUBLIC_API_BASE_URL;
   const bulletIconClass = "mt-1 h-4 w-4 shrink-0 text-[#1467f5]";
 
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -151,8 +142,9 @@ export default function CareersPage() {
   const [jobsError, setJobsError] = useState<string | null>(null);
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
 
-  const [jobAppliedFor, setJobAppliedFor] = useState("");
-  const [jobAppliedForId, setJobAppliedForId] = useState<string | null>(null);
+  const [applicationJobId, setApplicationJobId] = useState<string | null>(null);
+  const applicationJob = jobs.find((job) => job.id === (applicationJobId ?? jobs[0]?.id));
+  const jobAppliedFor = applicationJob?.title ?? "General Application";
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -198,66 +190,36 @@ export default function CareersPage() {
     setJobsError(null);
 
     try {
-      if (!API) {
-        console.error("Career API is not configured: NEXT_PUBLIC_API_BASE_URL is missing.");
-        setJobsError(
-          "Current openings are temporarily unavailable. Please try again shortly or contact our HR team."
-        );
-        return;
-      }
-
-      const res = await fetch(`${API}/jobs`, { cache: "no-store" });
-      const data = await res.json().catch(() => null);
-
-      if (!res.ok) {
-        console.error("Failed to load career openings", {
-          status: res.status,
-          message: data?.message,
-        });
-        setJobsError(
-          "Current openings are temporarily unavailable. Please try again shortly or contact our HR team."
-        );
-        return;
-      }
-
-      const list: ApiJob[] = Array.isArray(data?.data) ? data.data : [];
-      const active = list.filter((job) => job.isActive);
-
-      const mapped: Job[] = active.map((job) => ({
-        id: job._id,
+      const res = await fetch("/api/career-jobs", { cache: "no-store" });
+      if (!res.ok) throw new Error(`Career openings request failed (${res.status})`);
+      const { items }: { items: ApiJob[] } = await res.json();
+      const mapped: Job[] = items.map((job) => ({
+        id: job.id,
         title: job.title,
-        department: "General",
-        location: job.location,
-        type: formatType(job.type),
+        department: job.department ?? "General",
+        location: job.workMode === "Remote" ? "Remote" : job.location ?? job.workMode,
+        type: job.type,
         experience: formatExp(job.experienceMin, job.experienceMax),
-        salary: job.salaryLabel || "Not disclosed",
         summary: job.description,
-        qualificationAndExperience: job.qualificationAndExperience || "",
-        responsibilities: job.responsibilities || [],
-        requirements: job.requirements || [],
-        skillsGoodToHave: job.goodToHave || [],
+        qualificationAndExperience: job.education,
+        requirements: job.requirements,
+        skillsGoodToHave: job.goodToHave,
       }));
 
       setJobs(mapped);
-
-      if (mapped.length > 0) {
-        setActiveJobId((previous) => previous ?? mapped[0].id);
-        setJobAppliedFor((previous) => previous || mapped[0].title);
-        setJobAppliedForId((previous) => previous ?? mapped[0].id);
-      } else {
-        setActiveJobId(null);
-        setJobAppliedFor("General Application");
-        setJobAppliedForId(null);
-      }
+      setActiveJobId((previous) =>
+        mapped.some((job) => job.id === previous) ? previous : mapped[0]?.id ?? null,
+      );
     } catch (error) {
       console.error("Career jobs request failed", error);
+      setJobs([]);
       setJobsError(
         "Current openings are temporarily unavailable. Please try again shortly or contact our HR team."
       );
     } finally {
       setJobsLoading(false);
     }
-  }, [API]);
+  }, []);
 
   useEffect(() => {
     fetchJobs();
@@ -265,8 +227,7 @@ export default function CareersPage() {
 
   const selectJob = (job: Job, scrollToApply = false) => {
     setActiveJobId(job.id);
-    setJobAppliedFor(job.title);
-    setJobAppliedForId(job.id);
+    setApplicationJobId(job.id);
 
     if (scrollToApply) {
       requestAnimationFrame(() => {
@@ -279,8 +240,7 @@ export default function CareersPage() {
   };
 
   const selectGeneralApplication = () => {
-    setJobAppliedFor("General Application");
-    setJobAppliedForId(null);
+    setApplicationJobId("");
     requestAnimationFrame(() => {
       document.getElementById("apply")?.scrollIntoView({
         behavior: "smooth",
@@ -301,7 +261,6 @@ export default function CareersPage() {
     if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email)) {
       return setFormError("Please enter a valid email address.");
     }
-    if (!jobAppliedFor) return setFormError("Please select a role.");
     if (!resume) return setFormError("Please upload your resume.");
     if (resume.size > 5 * 1024 * 1024) {
       return setFormError("Resume file must be under 5 MB.");
@@ -321,7 +280,7 @@ export default function CareersPage() {
       setSubmitting(true);
 
       const fd = new FormData();
-      if (jobAppliedForId) fd.append("jobId", jobAppliedForId);
+      if (applicationJob) fd.append("openingId", applicationJob.id);
       fd.append("jobTitle", jobAppliedFor);
       fd.append("fullName", fullName.trim());
       fd.append("phone", phone.trim());
@@ -342,13 +301,11 @@ export default function CareersPage() {
       const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        console.error("Career application submission failed", {
-          status: res.status,
-          message: data?.message,
-        });
-        setFormError(
-          "We could not submit your application right now. Please try again or contact our HR team."
-        );
+        setFormError(data?.message || "We could not submit your application right now. Please try again or contact our HR team.");
+        if (res.status === 409) {
+          setApplicationJobId("");
+          void fetchJobs();
+        }
         return;
       }
 
@@ -714,7 +671,7 @@ export default function CareersPage() {
                         </span>
                         <span className="inline-flex items-center gap-2">
                           <IndianRupee className="h-4 w-4 text-[#78a2ff]" />
-                          {job.salary}
+                          Not disclosed
                         </span>
                       </div>
                     </button>
@@ -745,13 +702,13 @@ export default function CareersPage() {
                       </button>
                     </div>
 
-                    <p className="mt-6 text-[15px] leading-7 text-white/56">{selectedJob.summary}</p>
+                    <p className="mt-6 whitespace-pre-line text-[15px] leading-7 text-white/56">{selectedJob.summary}</p>
 
                     <div className="mt-7 grid gap-3 sm:grid-cols-2">
                       <JobMeta icon={<MapPin />} label="Location" value={selectedJob.location} />
                       <JobMeta icon={<Clock />} label="Job type" value={selectedJob.type} />
                       <JobMeta icon={<Briefcase />} label="Experience" value={selectedJob.experience} />
-                      <JobMeta icon={<IndianRupee />} label="Salary" value={selectedJob.salary} />
+                      <JobMeta icon={<IndianRupee />} label="Salary" value="Not disclosed" />
                     </div>
 
                     {selectedJob.qualificationAndExperience?.trim() && (
@@ -766,18 +723,15 @@ export default function CareersPage() {
                       </div>
                     )}
 
-                    <div className="mt-8 grid gap-8 border-t border-white/10 pt-7 xl:grid-cols-2">
-                      <JobBulletList
-                        title="What you will do"
-                        items={selectedJob.responsibilities}
-                        bulletIconClass={bulletIconClass}
-                      />
-                      <JobBulletList
-                        title="What we are looking for"
-                        items={selectedJob.requirements}
-                        bulletIconClass={bulletIconClass}
-                      />
-                    </div>
+                    {selectedJob.requirements.length > 0 && (
+                      <div className="mt-8 border-t border-white/10 pt-7">
+                        <JobBulletList
+                          title="What we are looking for"
+                          items={selectedJob.requirements}
+                          bulletIconClass={bulletIconClass}
+                        />
+                      </div>
+                    )}
 
                     {selectedJob.skillsGoodToHave.length > 0 && (
                       <div className="mt-8 border-t border-white/10 pt-7">
@@ -921,29 +875,20 @@ export default function CareersPage() {
                       <FormLabel htmlFor="jobAppliedFor">Applying for *</FormLabel>
                       <select
                         id="jobAppliedFor"
-                        value={jobAppliedFor}
+                        value={applicationJob?.id ?? ""}
                         onChange={(event) => {
-                          const value = event.target.value;
-                          setJobAppliedFor(value);
-
-                          if (value === "General Application") {
-                            setJobAppliedForId(null);
-                            return;
-                          }
-
-                          const found = jobs.find((job) => job.title === value);
-                          setJobAppliedForId(found?.id ?? null);
-                          if (found) setActiveJobId(found.id);
+                          const id = event.target.value;
+                          setApplicationJobId(id);
+                          if (id) setActiveJobId(id);
                         }}
-                        required
                         className="mt-2 h-14 w-full rounded-[6px] border border-white/12 bg-[#070707] px-4 text-[14px] text-white outline-none transition focus:border-[#1467f5]"
                       >
                         {jobs.map((job) => (
-                          <option key={job.id} value={job.title}>
+                          <option key={job.id} value={job.id}>
                             {job.title}
                           </option>
                         ))}
-                        <option value="General Application">General Application (Any Suitable Role)</option>
+                        <option value="">General Application (Any Suitable Role)</option>
                       </select>
                     </div>
 
