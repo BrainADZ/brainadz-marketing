@@ -61,7 +61,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
 
   return (
     <main className="dm-sans bg-white text-[#111111]">
-      <section className="relative min-h-[420px] overflow-hidden bg-black sm:min-h-[500px] lg:min-h-[540px]">
+      <section className="relative mx-auto min-h-[420px] max-w-[1800px] overflow-hidden bg-black sm:min-h-[500px] lg:min-h-[540px]">
         <Image
           src="/banner/blog-banner.webp"
           alt="BrainADZ team workspace"

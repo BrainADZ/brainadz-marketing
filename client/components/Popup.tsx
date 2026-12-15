@@ -182,6 +182,19 @@ export default function EnquiryPopup() {
   }, []);
 
   useEffect(() => {
+    const handleScrollPrompt = (event: Event) => {
+      const source = (event as CustomEvent<{ source: string }>).detail?.source || "Home page";
+      setForm((current) => ({ ...current, source, pageUrl: window.location.href }));
+      setStatus("idle");
+      setErrorMessage("");
+      setIsOpen(true);
+    };
+
+    window.addEventListener("open-enquiry-popup", handleScrollPrompt);
+    return () => window.removeEventListener("open-enquiry-popup", handleScrollPrompt);
+  }, []);
+
+  useEffect(() => {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;

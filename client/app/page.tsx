@@ -12,6 +12,7 @@ import ServicesCardsSection from "@/section/serviceSection";
 import TeamShowcaseSection from "@/section/teamShowcase";
 import TestimonialSection from "@/section/Testimonials";
 import { homeSchemas } from "@/lib/home-schemas";
+import HomeScrollEnquiry from "@/components/HomeScrollEnquiry";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -30,12 +31,15 @@ export default function Home() {
         />
       ))}
       <main >
+        <HomeScrollEnquiry />
         {/* <Hero/> */}
         <Hero/>
         <AboutSection/>
+        <div id="after-studio" aria-hidden="true" />
         <FounderDeskSameToSame/>
         <ServicesCardsSection/>
         <CaseStudiesSection/>
+        <div id="at-ecosystem" aria-hidden="true" />
         <ImpactStartsHereSection/>
         <BrandLogosCarousel />
         <ContactCtaSection/>
