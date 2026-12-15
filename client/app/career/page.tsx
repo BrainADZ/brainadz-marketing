@@ -363,7 +363,7 @@ export default function CareersPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#openings"
-                className="inline-flex min-h-14 items-center justify-center gap-5 rounded-full bg-[#E1122B] px-7 text-[13px] font-semibold text-white transition hover:bg-black"
+                className="inline-flex min-h-14 items-center justify-center gap-5 rounded-full border border-white/45 bg-black/25 px-7 text-[13px] font-semibold text-white transition hover:border-[#E1122B] hover:bg-[#E1122B]"
               >
                 View open positions
                 <ArrowRight className="h-5 w-5" strokeWidth={1.8} />
@@ -565,7 +565,7 @@ export default function CareersPage() {
             <button
               type="button"
               onClick={selectGeneralApplication}
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-[5px] border border-white/16 px-5 text-[13px] font-semibold text-white transition hover:border-[#1467f5] hover:bg-[#1467f5]"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-[5px] border border-white/16 px-5 text-[13px] font-semibold text-black transition hover:border-[#1467f5] hover:bg-[#1467f5]"
             >
               No perfect match? Send profile
               <ArrowRight className="h-4 w-4" />
@@ -1015,7 +1015,7 @@ export default function CareersPage() {
                     <button
                       disabled={submitting}
                       type="submit"
-                      className="group flex h-14 w-full items-center justify-center gap-4 rounded-[5px] bg-[#1467f5] px-6 text-[14px] font-semibold text-white transition hover:bg-[#0f56d6] disabled:cursor-not-allowed disabled:opacity-65"
+                      className="group flex h-14 w-full items-center justify-center gap-4 rounded-[5px] bg-[#1467f5] px-6 text-[14px] font-semibold text-black transition hover:bg-[#E1122B] disabled:cursor-not-allowed disabled:opacity-65"
                     >
                       {submitting ? "Submitting application..." : "Submit application"}
                       {!submitting && (

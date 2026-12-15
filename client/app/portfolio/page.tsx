@@ -94,7 +94,7 @@ const PORTFOLIO_DATA: Record<TabKey, PortfolioItem[]> = {
     {
       title: "Country Home",
       image: "/portfolio/country-home.webp",
-      href: "https://atlasmachinery.co.in/",
+      href: "#",
     },
     {
       title: "Silent Meadows",

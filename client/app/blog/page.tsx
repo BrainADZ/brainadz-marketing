@@ -15,9 +15,20 @@ export const metadata: Metadata = {
     "Explore practical insights from BrainADZ on social media, SEO, performance marketing, websites, content and digital growth.",
 };
 
-export default async function BlogPage() {
+export default async function BlogPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+  const { category: selectedCategory } = await searchParams;
   const [cmsPosts, cmsCategories] = await Promise.all([getBlogPosts(), getBlogCategories()]);
-  const blogPosts = cmsPosts.map((post) => ({
+  const selectedCategoryRecord = cmsCategories.find((category) => category.slug === selectedCategory);
+  const visiblePosts = selectedCategoryRecord
+    ? cmsPosts.filter((post) => {
+        const relation = post.categoryRelation;
+        const id = typeof relation === "object" ? relation?.id : relation;
+        return id != null
+          ? String(id) === String(selectedCategoryRecord.id)
+          : post.category === selectedCategoryRecord.title;
+      })
+    : cmsPosts;
+  const blogPosts = visiblePosts.map((post) => ({
         category: getCMSCategoryTitle(post.categoryRelation, post.category),
         excerpt: getRichTextPreview(post.content, 200),
         id: post.slug,
@@ -27,11 +38,12 @@ export default async function BlogPage() {
             ? post.heroImage.alt
             : post.title,
         readTime: `${post.readTime || 5} min read`,
+        publishedAt: post.publishedAt,
         slug: post.slug,
         title: post.title,
       }));
   const categories = [
-    { label: "All insights", count: blogPosts.length, href: "#articles" },
+    { label: "All insights", count: cmsPosts.length, href: "/blog#articles", active: !selectedCategoryRecord },
     ...cmsCategories.map((category) => {
       const posts = cmsPosts.filter((post) => {
         const relation = post.categoryRelation;
@@ -41,7 +53,8 @@ export default async function BlogPage() {
       return {
         label: category.title,
         count: posts.length,
-        href: posts.length ? `#${posts[0].slug}` : "#articles",
+        href: `/blog?category=${encodeURIComponent(category.slug)}#articles`,
+        active: selectedCategoryRecord?.id === category.id,
       };
     }),
   ];
@@ -125,7 +138,7 @@ export default async function BlogPage() {
                   key={post.id}
                   className="group scroll-mt-28 overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_16px_42px_rgba(0,0,0,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#E1122B]/45 hover:shadow-[0_24px_60px_rgba(0,0,0,0.08)]"
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden border-b border-black/10 bg-white">
+                  <Link href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`} className="relative block aspect-[16/9] overflow-hidden border-b border-black/10 bg-white">
                     {post.image ? <Image
                       src={post.image}
                       alt={post.imageAlt}
@@ -133,7 +146,12 @@ export default async function BlogPage() {
                       className="object-contain object-center"
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 38vw"
                     /> : null}
-                  </div>
+                    {post.publishedAt && !Number.isNaN(Date.parse(post.publishedAt)) ? (
+                      <time dateTime={post.publishedAt} className="absolute right-3 top-3 rounded-md bg-black/75 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
+                        {new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}
+                      </time>
+                    ) : null}
+                  </Link>
 
                   <div className="flex min-h-[285px] flex-col p-6 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -147,7 +165,7 @@ export default async function BlogPage() {
                     </div>
 
                     <h3 className="mt-5 text-[25px] font-semibold leading-[1.2] tracking-[-0.035em] text-black sm:text-[28px]">
-                      {post.title}
+                      <Link href={`/blog/${post.slug}`} className="transition-colors hover:text-[#E1122B]">{post.title}</Link>
                     </h3>
                     <p className="mt-4 text-[14px] leading-7 text-black/60 sm:text-[15px]">
                       {post.excerpt}

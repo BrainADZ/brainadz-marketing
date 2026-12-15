@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 
-type CategoryLink = { label: string; count: number; href: string };
+type CategoryLink = { label: string; count: number; href: string; active: boolean };
 
 const TOPICS = [
   "All digital growth topics",
@@ -48,7 +48,8 @@ export default function BlogSidebar({ categories }: { categories: CategoryLink[]
             <a
               key={category.label}
               href={category.href}
-              className="group flex min-h-13 items-center gap-3 border-b border-black/10 text-[14px] text-black/72 transition-colors last:border-b-0 hover:text-[#E1122B]"
+              aria-current={category.active ? "page" : undefined}
+              className={`group flex min-h-13 items-center gap-3 border-b border-black/10 text-[14px] transition-colors last:border-b-0 hover:text-[#E1122B] ${category.active ? "font-semibold text-[#E1122B]" : "text-black/72"}`}
             >
               <span className="flex-1">{category.label}</span>
               <span className="text-[12px] text-black/38">
