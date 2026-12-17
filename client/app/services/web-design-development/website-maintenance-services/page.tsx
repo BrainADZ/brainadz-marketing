@@ -854,7 +854,7 @@ export default function WebsiteMaintenancePage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/website-maintenance/technical-maintenance.jpg"
+                  src="/banner/website-maintenance-services.webp"
                   alt="Website updates, security and technical maintenance"
                   className="h-full w-full object-cover object-top"
                 />

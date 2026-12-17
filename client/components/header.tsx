@@ -206,12 +206,41 @@ const normalLinks = [
   },
 ];
 
+const searchPages = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+  ...normalLinks,
+  ...menuItems.flatMap((category) => [
+    { label: category, href: `/services/${serviceCategoryPaths[category]}` },
+    ...menuContent[category].map((service) => ({
+      label: service,
+      href: getServiceHref(category, service),
+    })),
+  ]),
+];
+
 export default function Navbar() {
   const [showMegaMenu, setShowMegaMenu] = useState(false);
   const [showResources, setShowResources] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchResults = searchQuery.trim()
+    ? searchPages.filter((page) =>
+        page.label.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+      )
+    : searchPages.slice(0, 8);
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery("");
+  };
 
   const [activeCategory, setActiveCategory] =
     useState<Category>("SEO Services");
@@ -431,6 +460,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Search"
+            onClick={() => setSearchOpen(true)}
             className="text-black/70 transition hover:text-[#e50914]"
           >
             <Search size={20} strokeWidth={1.5} />
@@ -468,7 +498,7 @@ export default function Navbar() {
       >
         <div className="flex flex-col border-t border-black/10">
           <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
-            <button className="flex items-center gap-3 text-[15px] text-[#111111]">
+            <button type="button" onClick={() => { closeMobileMenu(); setSearchOpen(true); }} className="flex items-center gap-3 text-[15px] text-[#111111]">
               <Search size={19} strokeWidth={1.5} />
               Search
             </button>
@@ -646,6 +676,42 @@ export default function Navbar() {
           ))}
         </div>
       </div>
+
+      {searchOpen && (
+        <div className="fixed inset-0 z-50 bg-black/50 px-4 pt-24" onClick={closeSearch}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search website"
+            className="mx-auto max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-7"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => { if (event.key === "Escape") closeSearch(); }}
+          >
+            <div className="flex items-center gap-3 border-b border-black/15 pb-4">
+              <Search size={21} className="shrink-0 text-[#e50914]" />
+              <input
+                autoFocus
+                type="search"
+                aria-label="Search pages and services"
+                placeholder="Search pages and services..."
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                className="min-w-0 flex-1 bg-transparent text-base text-black outline-none placeholder:text-black/45"
+              />
+              <button type="button" onClick={closeSearch} aria-label="Close search" className="text-black/60 hover:text-[#e50914]">
+                <X size={22} />
+              </button>
+            </div>
+            <div className="max-h-[60vh] overflow-y-auto pt-3">
+              {searchResults.length ? searchResults.map((page) => (
+                <Link key={page.href} href={page.href} onClick={closeSearch} className="flex items-center justify-between rounded-lg px-3 py-3 text-sm text-black hover:bg-[#fff1f2] hover:text-[#e50914]">
+                  {page.label}<ArrowRight size={16} />
+                </Link>
+              )) : <p className="px-3 py-5 text-sm text-black/60">No matching pages found.</p>}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

@@ -339,7 +339,7 @@ function SEOServicesSection() {
 
             <div className="relative mt-9 h-[300px] overflow-hidden rounded-[28px] border border-black/10 bg-[#f7f7f7] sm:h-[360px] lg:h-[430px]">
               <img
-                src="/seo-services/seo-services-stack.jpg"
+                src="/banner/seo-services.webp"
                 alt="SEO services for technical optimisation, content and organic search growth"
                 className="h-full w-full object-cover object-center"
               />

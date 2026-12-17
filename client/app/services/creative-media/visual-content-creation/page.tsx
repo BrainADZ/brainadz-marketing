@@ -753,7 +753,7 @@ export default function VisualContentCreationPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/visual-content/content-production.jpg"
+                  src="/banner/visual-content-creation.webp"
                   alt="Graphic design and visual content production by BrainADZ"
                   className="h-full w-full object-cover object-top"
                 />

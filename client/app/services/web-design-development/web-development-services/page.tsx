@@ -834,7 +834,7 @@ export default function WebDevelopmentPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/web-development/code-development.jpg"
+                  src="/banner/web-development-services.webp"
                   alt="Custom website and web application development"
                   className="h-full w-full object-cover object-top"
                 />

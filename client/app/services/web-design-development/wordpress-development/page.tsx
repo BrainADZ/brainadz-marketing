@@ -866,7 +866,7 @@ export default function WordPressDevelopmentPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/wordpress-development/wordpress-website.jpg"
+                  src="/banner/wordpress-development.webp"
                   alt="Custom WordPress website development by BrainADZ"
                   className="h-full w-full object-cover object-top"
                 />

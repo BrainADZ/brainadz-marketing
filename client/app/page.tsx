@@ -39,7 +39,6 @@ export default function Home() {
         <FounderDeskSameToSame/>
         <ServicesCardsSection/>
         <CaseStudiesSection/>
-        <div id="at-ecosystem" aria-hidden="true" />
         <ImpactStartsHereSection/>
         <BrandLogosCarousel />
         <ContactCtaSection/>

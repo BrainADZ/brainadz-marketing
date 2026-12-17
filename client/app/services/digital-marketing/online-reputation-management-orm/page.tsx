@@ -612,7 +612,7 @@ export default function OnlineReputationManagementPage() {
             <figure>
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-[#f7f7f7] shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/orm/monitoring-dashboard.jpg"
+                  src="/banner/online-reputation-management.webp"
                   alt="Online reputation monitoring and sentiment dashboard"
                   className="h-full w-full object-cover object-top"
                 />
@@ -714,7 +714,7 @@ export default function OnlineReputationManagementPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/orm/reputation-management.jpg"
+                  src="/banner/online-reputation-management.webp"
                   alt="Online reputation management strategy by BrainADZ Marketing"
                   className="h-full w-full object-cover object-top"
                 />

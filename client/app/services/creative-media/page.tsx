@@ -365,7 +365,7 @@ function CreativeServicesSection() {
 
             <div className="relative mt-9 h-[300px] overflow-hidden rounded-[28px] border border-black/10 bg-[#f7f7f7] sm:h-[360px] lg:h-[430px]">
               <img
-                src="/creative-media/creative-media-services.jpg"
+                src="/banner/creative-media.webp"
                 alt="Creative and media production services by BrainADZ Marketing"
                 className="h-full w-full object-cover object-center"
               />

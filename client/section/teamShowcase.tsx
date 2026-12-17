@@ -348,13 +348,13 @@ function TeamCard({ member }: { member: TeamMember }) {
           )}
 
           <a
-            href={member.email ? `mailto:${member.email}` : "mailto:"}
+            href={member.email && member.email !== "#" ? `mailto:${member.email}` : "/contact"}
             aria-label={
-              member.email
+              member.email && member.email !== "#"
                 ? `Email ${member.name} at ${member.email}`
-                : `Email ${member.name}`
+                : `Contact us about ${member.name}`
             }
-            title={member.email || `Email ${member.name}`}
+            title={member.email && member.email !== "#" ? member.email : "Contact us"}
             className="grid h-9 w-9 place-items-center rounded-full bg-white text-black shadow-[0_8px_20px_rgba(0,0,0,0.18)] transition-colors duration-300 hover:bg-[#E1122B] hover:text-white"
           >
             <Mail className="h-4 w-4" strokeWidth={1.8} />

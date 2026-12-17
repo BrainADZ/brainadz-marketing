@@ -69,7 +69,7 @@ export default function FounderDeskSameToSame() {
 
         {/* Right: founder card */}
         <Link
-          href="/company-overview"
+          href="https://www.linkedin.com/in/preeti-jaiswal-3a8503141/"
           aria-label={`Read more about ${FOUNDER.name}`}
           className="group block w-full max-w-[340px] justify-self-start lg:justify-self-end"
         >

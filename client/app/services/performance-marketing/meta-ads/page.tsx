@@ -917,7 +917,7 @@ export default function MetaAdsServicesPage() {
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
               <img
-                src="/performance-marketing/meta-ads-conversion-tracking.jpg"
+                src="/banner/meta-ads.webp"
                 alt="Meta Pixel, Conversions API and CRM conversion tracking"
                 className="h-full w-full object-cover object-center"
               />

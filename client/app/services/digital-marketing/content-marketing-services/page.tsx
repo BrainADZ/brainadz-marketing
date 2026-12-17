@@ -625,7 +625,7 @@ export default function ContentMarketingPage() {
             <figure>
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-[#f7f7f7] shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/content-marketing/strategy.jpg"
+                  src="/banner/content-marketing-services.webp"
                   alt="Content marketing strategy, planning and performance dashboard"
                   className="h-full w-full object-cover object-top"
                 />
@@ -728,7 +728,7 @@ export default function ContentMarketingPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/content-marketing/content-work.jpg"
+                  src="/banner/content-marketing-services.webp"
                   alt="Content marketing work created by BrainADZ Marketing"
                   className="h-full w-full object-cover object-top"
                 />

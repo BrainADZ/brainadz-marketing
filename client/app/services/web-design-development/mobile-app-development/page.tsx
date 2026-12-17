@@ -855,7 +855,7 @@ export default function MobileAppDevelopmentPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/mobile-app-development/app-development.jpg"
+                  src="/banner/mobile-app-development.webp"
                   alt="Android and iOS mobile application development"
                   className="h-full w-full object-cover object-top"
                 />
