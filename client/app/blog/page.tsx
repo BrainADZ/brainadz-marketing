@@ -8,12 +8,18 @@ import BlogSidebar from "./BlogSidebar";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog" },
-  title: "Blog & Insights | BrainADZ Marketing",
-  description:
-    "Explore practical insights from BrainADZ on social media, SEO, performance marketing, websites, content and digital growth.",
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ category?: string }> }): Promise<Metadata> {
+  const { category } = await searchParams;
+  const categories = category ? await getBlogCategories() : [];
+  const selected = categories.find((item) => item.slug === category);
+  return {
+    alternates: { canonical: selected ? `/blog?category=${encodeURIComponent(selected.slug)}` : "/blog" },
+    title: selected ? `${selected.title} Articles | BrainADZ Marketing` : "Blog & Insights | BrainADZ Marketing",
+    description: selected
+      ? `Read BrainADZ articles and insights about ${selected.title}.`
+      : "Explore practical insights from BrainADZ on social media, SEO, performance marketing, websites, content and digital growth.",
+  };
+}
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category: selectedCategory } = await searchParams;

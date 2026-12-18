@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 
-import { getBlogPosts, getCaseStudies } from "@/lib/cms";
+import { getBlogCategories, getBlogPosts, getCaseStudies } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
 const siteURL = "https://brainadz.marketing";
-const staticRoutes = ["", "/about-us", "/services", "/blog", "/case-studies", "/contact"];
+const staticRoutes = ["", "/about-us", "/services", "/blog", "/portfolio", "/case-studies", "/contact"];
+const portfolioCategories = ["web-design", "digital-marketing", "seo", "creative-media", "performance-marketing"];
 const serviceRoutes = [
   "/services/creative-media",
   "/services/creative-media/ad-creative-design",
@@ -65,10 +66,12 @@ const serviceRoutes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, caseStudies] = await Promise.all([getBlogPosts(), getCaseStudies()]);
+  const [posts, caseStudies, blogCategories] = await Promise.all([getBlogPosts(), getCaseStudies(), getBlogCategories()]);
 
   return [
     ...[...staticRoutes, ...serviceRoutes].map((route) => ({ url: `${siteURL}${route}` })),
+    ...portfolioCategories.map((category) => ({ url: `${siteURL}/portfolio?category=${category}` })),
+    ...blogCategories.map((category) => ({ url: `${siteURL}/blog?category=${encodeURIComponent(category.slug)}` })),
     ...posts.map((post) => ({
       url: post.seo?.canonicalURL || `${siteURL}/blog/${post.slug}`,
       lastModified: post.updatedAt || post.publishedAt,
