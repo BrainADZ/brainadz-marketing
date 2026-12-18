@@ -819,7 +819,7 @@ export default function EcommerceDevelopmentPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/ecommerce-development/storefront.jpg"
+                  src="#"
                   alt="Responsive ecommerce storefront developed by BrainADZ"
                   className="h-full w-full object-cover object-top"
                 />

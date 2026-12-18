@@ -334,7 +334,7 @@ function PerformanceServicesSection() {
 
             <div className="relative mt-9 h-[300px] overflow-hidden rounded-[28px] border border-black/10 bg-[#f7f7f7] sm:h-[360px] lg:h-[430px]">
               <img
-                src="/performance-marketing/performance-marketing-services.jpg"
+                src="/poster/Creative-Design-Services-Overview.webp"
                 alt="Performance marketing services across Google, Meta, LinkedIn, YouTube and ecommerce channels"
                 className="h-full w-full object-cover object-center"
               />

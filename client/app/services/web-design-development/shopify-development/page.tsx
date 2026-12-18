@@ -932,7 +932,7 @@ export default function ShopifyDevelopmentPage() {
             <figure className="lg:sticky lg:top-[188px]">
               <div className="relative aspect-video overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
                 <img
-                  src="/shopify-development/shopify-storefront.jpg"
+                  src="#"
                   alt="Custom responsive Shopify storefront by BrainADZ"
                   className="h-full w-full object-cover object-top"
                 />
